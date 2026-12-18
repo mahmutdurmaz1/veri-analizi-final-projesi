@@ -1,0 +1,216 @@
+{
+  "dataset_summary": {
+    "n_raw": 1338,
+    "n_clean": 1337,
+    "n_features_raw": 6,
+    "n_missing": 0,
+    "n_duplicates_removed": 1,
+    "charges_mean": 13279.121486655948,
+    "charges_median": 9386.1613,
+    "charges_std": 12110.359656344175,
+    "charges_min": 1121.8739,
+    "charges_max": 63770.42801,
+    "charges_skew": 1.5153909108403483,
+    "charges_iqr_upper": 34524.777625,
+    "charges_n_outliers": 139,
+    "smoker_yes_pct": 20.49364248317128,
+    "smoker_mean_charges": 32050.23183153284,
+    "nonsmoker_mean_charges": 8440.660306508937,
+    "obese_smoker_mean_charges": 41557.98983986207,
+    "nonobese_smoker_mean_charges": 21363.217015968992,
+    "age_mean": 39.222139117427076,
+    "bmi_mean": 30.66345175766642,
+    "children_mean": 1.0957367240089753,
+    "describe": {
+      "age": {
+        "count": 1337.0,
+        "mean": 39.22,
+        "std": 14.04,
+        "min": 18.0,
+        "25%": 27.0,
+        "50%": 39.0,
+        "75%": 51.0,
+        "max": 64.0
+      },
+      "bmi": {
+        "count": 1337.0,
+        "mean": 30.66,
+        "std": 6.1,
+        "min": 15.96,
+        "25%": 26.29,
+        "50%": 30.4,
+        "75%": 34.7,
+        "max": 53.13
+      },
+      "children": {
+        "count": 1337.0,
+        "mean": 1.1,
+        "std": 1.21,
+        "min": 0.0,
+        "25%": 0.0,
+        "50%": 1.0,
+        "75%": 2.0,
+        "max": 5.0
+      },
+      "charges": {
+        "count": 1337.0,
+        "mean": 13279.12,
+        "std": 12110.36,
+        "min": 1121.87,
+        "25%": 4746.34,
+        "50%": 9386.16,
+        "75%": 16657.72,
+        "max": 63770.43
+      }
+    }
+  },
+  "training_info": {
+    "train_size": 1069,
+    "test_size": 268,
+    "best_model": "Lasso Regression",
+    "best_params": {
+      "Random Forest": {
+        "max_depth": 5,
+        "min_samples_leaf": 6,
+        "n_estimators": 350
+      },
+      "Gradient Boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "n_estimators": 200,
+        "subsample": 0.85
+      },
+      "XGBoost": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.08,
+        "max_depth": 2,
+        "n_estimators": 100,
+        "subsample": 0.85
+      }
+    },
+    "top_features_permutation": [
+      {
+        "Feature": "smoker_bmi",
+        "Importance_Mean": 0.6085,
+        "Importance_Std": 0.0438
+      },
+      {
+        "Feature": "smoker_obese",
+        "Importance_Mean": 0.3102,
+        "Importance_Std": 0.0228
+      },
+      {
+        "Feature": "age_sq",
+        "Importance_Mean": 0.2053,
+        "Importance_Std": 0.0187
+      },
+      {
+        "Feature": "children",
+        "Importance_Mean": 0.0067,
+        "Importance_Std": 0.0022
+      },
+      {
+        "Feature": "bmi",
+        "Importance_Mean": 0.0,
+        "Importance_Std": 0.0
+      },
+      {
+        "Feature": "age",
+        "Importance_Mean": 0.0,
+        "Importance_Std": 0.0
+      },
+      {
+        "Feature": "smoker",
+        "Importance_Mean": 0.0,
+        "Importance_Std": 0.0
+      },
+      {
+        "Feature": "is_obese",
+        "Importance_Mean": -0.0,
+        "Importance_Std": 0.0
+      },
+      {
+        "Feature": "sex",
+        "Importance_Mean": -0.0001,
+        "Importance_Std": 0.0008
+      },
+      {
+        "Feature": "region",
+        "Importance_Mean": -0.0003,
+        "Importance_Std": 0.0012
+      }
+    ]
+  },
+  "results": [
+    {
+      "Model": "Lasso Regression",
+      "CV_R2_Mean": 0.8499,
+      "CV_R2_Std": 0.0382,
+      "Test_R2": 0.9223,
+      "Adj_R2": 0.9193,
+      "RMSE": 3346.25,
+      "MAE": 1999.04,
+      "MAPE_Pct": 29.1
+    },
+    {
+      "Model": "Ridge Regression",
+      "CV_R2_Mean": 0.8494,
+      "CV_R2_Std": 0.0383,
+      "Test_R2": 0.9222,
+      "Adj_R2": 0.9191,
+      "RMSE": 3349.7,
+      "MAE": 1998.52,
+      "MAPE_Pct": 28.5
+    },
+    {
+      "Model": "Linear Regression",
+      "CV_R2_Mean": 0.8495,
+      "CV_R2_Std": 0.0387,
+      "Test_R2": 0.9211,
+      "Adj_R2": 0.9181,
+      "RMSE": 3371.66,
+      "MAE": 2005.77,
+      "MAPE_Pct": 28.91
+    },
+    {
+      "Model": "Gradient Boosting",
+      "CV_R2_Mean": 0.8417,
+      "CV_R2_Std": 0.0358,
+      "Test_R2": 0.9203,
+      "Adj_R2": 0.9172,
+      "RMSE": 3389.88,
+      "MAE": 2115.92,
+      "MAPE_Pct": 32.51
+    },
+    {
+      "Model": "Random Forest",
+      "CV_R2_Mean": 0.8396,
+      "CV_R2_Std": 0.0401,
+      "Test_R2": 0.9194,
+      "Adj_R2": 0.9163,
+      "RMSE": 3408.03,
+      "MAE": 2143.26,
+      "MAPE_Pct": 30.45
+    },
+    {
+      "Model": "XGBoost",
+      "CV_R2_Mean": 0.845,
+      "CV_R2_Std": 0.0357,
+      "Test_R2": 0.9187,
+      "Adj_R2": 0.9155,
+      "RMSE": 3424.37,
+      "MAE": 2131.01,
+      "MAPE_Pct": 30.31
+    },
+    {
+      "Model": "Decision Tree",
+      "CV_R2_Mean": 0.8273,
+      "CV_R2_Std": 0.0409,
+      "Test_R2": 0.9081,
+      "Adj_R2": 0.9046,
+      "RMSE": 3638.98,
+      "MAE": 2297.26,
+      "MAPE_Pct": 30.59
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "dataset_summary": {
+    "n_raw": 7043,
+    "n_clean": 7043,
+    "n_cols_raw": 21,
+    "n_features_after_drop_id": 19,
+    "n_missing_total_charges": 11,
+    "n_duplicates": 22,
+    "churn_yes_count": 1869,
+    "churn_no_count": 5174,
+    "churn_rate_pct": 26.54,
+    "retain_rate_pct": 73.46,
+    "mean_tenure_churn": 17.98,
+    "mean_tenure_retain": 37.57,
+    "mean_monthly_churn": 74.44,
+    "mean_monthly_retain": 61.27,
+    "contract_churn_rates_pct": {
+      "Month-to-month": 42.71,
+      "One year": 11.27,
+      "Two year": 2.83
+    },
+    "internet_churn_rates_pct": {
+      "DSL": 18.96,
+      "Fiber optic": 41.89,
+      "No": 7.4
+    },
+    "describe_numeric": {
+      "tenure": {
+        "count": 7043.0,
+        "mean": 32.37,
+        "std": 24.56,
+        "min": 0.0,
+        "25%": 9.0,
+        "50%": 29.0,
+        "75%": 55.0,
+        "max": 72.0
+      },
+      "MonthlyCharges": {
+        "count": 7043.0,
+        "mean": 64.76,
+        "std": 30.09,
+        "min": 18.25,
+        "25%": 35.5,
+        "50%": 70.35,
+        "75%": 89.85,
+        "max": 118.75
+      },
+      "TotalCharges": {
+        "count": 7043.0,
+        "mean": 2279.73,
+        "std": 2266.79,
+        "min": 0.0,
+        "25%": 398.55,
+        "50%": 1394.55,
+        "75%": 3786.6,
+        "max": 8684.8
+      }
+    }
+  },
+  "training_info": {
+    "train_size": 5634,
+    "test_size": 1409,
+    "best_model": "Gradient Boosting",
+    "best_params": {
+      "Logistic Regression": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "Random Forest": {
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "n_estimators": 200
+      },
+      "Gradient Boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 180
+      },
+      "XGBoost": {
+        "learning_rate": 0.06,
+        "max_depth": 2,
+        "n_estimators": 180
+      }
+    },
+    "default_threshold_metrics": {
+      "threshold": 0.5,
+      "accuracy": 0.7999,
+      "precision": 0.6631,
+      "recall": 0.5,
+      "f1": 0.5701,
+      "confusion_matrix": [
+        [
+          940,
+          95
+        ],
+        [
+          187,
+          187
+        ]
+      ]
+    },
+    "optimal_threshold_metrics": {
+      "threshold": 0.27,
+      "accuracy": 0.7573,
+      "precision": 0.528,
+      "recall": 0.8075,
+      "f1": 0.6385,
+      "confusion_matrix": [
+        [
+          765,
+          270
+        ],
+        [
+          72,
+          302
+        ]
+      ]
+    },
+    "classification_report_default": {
+      "Kalan (0)": {
+        "precision": 0.834072759538598,
+        "recall": 0.9082125603864735,
+        "f1-score": 0.8695652173913043,
+        "support": 1035.0
+      },
+      "Ayrılan (1)": {
+        "precision": 0.6631205673758865,
+        "recall": 0.5,
+        "f1-score": 0.5701219512195121,
+        "support": 374.0
+      },
+      "accuracy": 0.7998580553584103,
+      "macro avg": {
+        "precision": 0.7485966634572423,
+        "recall": 0.7041062801932367,
+        "f1-score": 0.7198435843054083,
+        "support": 1409.0
+      },
+      "weighted avg": {
+        "precision": 0.7886958114414695,
+        "recall": 0.7998580553584103,
+        "f1-score": 0.7900820509269678,
+        "support": 1409.0
+      }
+    },
+    "top_features_permutation": [
+      {
+        "Feature": "tenure",
+        "Importance_Mean": 0.0674,
+        "Importance_Std": 0.005
+      },
+      {
+        "Feature": "Contract",
+        "Importance_Mean": 0.0433,
+        "Importance_Std": 0.0059
+      },
+      {
+        "Feature": "fiber_no_support",
+        "Importance_Mean": 0.0118,
+        "Importance_Std": 0.0036
+      },
+      {
+        "Feature": "PaymentMethod",
+        "Importance_Mean": 0.0049,
+        "Importance_Std": 0.0018
+      },
+      {
+        "Feature": "TotalCharges",
+        "Importance_Mean": 0.0044,
+        "Importance_Std": 0.0017
+      },
+      {
+        "Feature": "InternetService",
+        "Importance_Mean": 0.0036,
+        "Importance_Std": 0.0023
+      },
+      {
+        "Feature": "PaperlessBilling",
+        "Importance_Mean": 0.0021,
+        "Importance_Std": 0.0014
+      },
+      {
+        "Feature": "StreamingMovies",
+        "Importance_Mean": 0.002,
+        "Importance_Std": 0.0008
+      },
+      {
+        "Feature": "SeniorCitizen",
+        "Importance_Mean": 0.0019,
+        "Importance_Std": 0.0007
+      },
+      {
+        "Feature": "OnlineSecurity",
+        "Importance_Mean": 0.0017,
+        "Importance_Std": 0.0011
+      }
+    ]
+  },
+  "results": [
+    {
+      "Model": "Gradient Boosting",
+      "CV_ROC_AUC_Mean": 0.8494,
+      "CV_ROC_AUC_Std": 0.0133,
+      "ROC_AUC": 0.8466,
+      "PR_AUC": 0.6658,
+      "Accuracy": 0.7999,
+      "Precision": 0.6631,
+      "Recall": 0.5,
+      "F1_Score": 0.5701
+    },
+    {
+      "Model": "XGBoost",
+      "CV_ROC_AUC_Mean": 0.8492,
+      "CV_ROC_AUC_Std": 0.013,
+      "ROC_AUC": 0.846,
+      "PR_AUC": 0.6632,
+      "Accuracy": 0.7991,
+      "Precision": 0.6596,
+      "Recall": 0.5027,
+      "F1_Score": 0.5706
+    },
+    {
+      "Model": "Random Forest",
+      "CV_ROC_AUC_Mean": 0.8454,
+      "CV_ROC_AUC_Std": 0.0115,
+      "ROC_AUC": 0.8442,
+      "PR_AUC": 0.6566,
+      "Accuracy": 0.8048,
+      "Precision": 0.6813,
+      "Recall": 0.4973,
+      "F1_Score": 0.575
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV_ROC_AUC_Mean": 0.8458,
+      "CV_ROC_AUC_Std": 0.0125,
+      "ROC_AUC": 0.8411,
+      "PR_AUC": 0.6309,
+      "Accuracy": 0.8041,
+      "Precision": 0.6541,
+      "Recall": 0.5561,
+      "F1_Score": 0.6012
+    },
+    {
+      "Model": "Decision Tree",
+      "CV_ROC_AUC_Mean": 0.8179,
+      "CV_ROC_AUC_Std": 0.0139,
+      "ROC_AUC": 0.8209,
+      "PR_AUC": 0.6049,
+      "Accuracy": 0.7892,
+      "Precision": 0.6055,
+      "Recall": 0.5909,
+      "F1_Score": 0.5981
+    },
+    {
+      "Model": "KNN",
+      "CV_ROC_AUC_Mean": 0.8086,
+      "CV_ROC_AUC_Std": 0.0121,
+      "ROC_AUC": 0.8007,
+      "PR_AUC": 0.5821,
+      "Accuracy": 0.7672,
+      "Precision": 0.5693,
+      "Recall": 0.5053,
+      "F1_Score": 0.5354
+    },
+    {
+      "Model": "SVM (RBF)",
+      "CV_ROC_AUC_Mean": 0.798,
+      "CV_ROC_AUC_Std": 0.0165,
+      "ROC_AUC": 0.7946,
+      "PR_AUC": 0.623,
+      "Accuracy": 0.7942,
+      "Precision": 0.668,
+      "Recall": 0.4465,
+      "F1_Score": 0.5353
+    }
+  ]
+}
